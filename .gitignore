@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+*.exe
+banner.bmp
+header.bmp
+icon.ico

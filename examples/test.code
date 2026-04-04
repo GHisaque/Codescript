@@ -1,0 +1,86 @@
+﻿~[
+    Codescript test - tests most language features
+]
+
+~ variables
+var name = "Isaque"
+var age = 14
+var pi = 3.14
+var isAlive = true
+var nothing = nul
+
+~ print variables
+print(name)
+print(age)
+print(pi)
+print(isAlive)
+print(nothing)
+
+~ arithmetic
+var x = 10
+var y = 3
+print(x + y)
+print(x - y)
+print(x * y)
+print(x / y)
+print(x % y)
+
+~ if/else
+if (x > y)
+{
+    print("x is greater than y")
+} else {
+    print("y is greater than x")
+}
+
+~ while loop
+var i = 0
+while (i < 5)
+{
+    print(i)
+    i++
+}
+
+~ for loop
+for (var j = 0; j < 5; j++)
+{
+    print(j)
+}
+
+~ function
+func greet(n:string)
+{
+    print("Hello, " + n)
+}
+greet(name)
+
+~ class
+class Person
+{
+    build(n:string, a:number)
+    {
+        me.name = n
+        me.age = a
+    }
+    introduce()
+    {
+        print("Hi, I am " + me.name)
+        print("I am " + me.age)
+    }
+}
+
+var p = Person("Isaque", 14)
+p.introduce()
+
+~ forever with return
+var count = 0
+forever
+{
+    count++
+    if (count >= 3)
+    {
+        return 0
+    }
+}
+
+print("done!")
