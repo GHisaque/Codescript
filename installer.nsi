@@ -39,10 +39,17 @@ Section "Install"
         MessageBox MB_OK "Node.js is required! Please install it from nodejs.org"
 
     SetOutPath "$INSTDIR"
-    File /r "dist\*.*"
     File "codes.cmd"
     File "package.json"
+    
+    SetOutPath "$INSTDIR\dist"
+    File /r "dist\*.*"
 
+    SetOutPath "$INSTDIR\node_modules"
+    File /r "node_modules\*.*"
+
+    SetOutPath "$INSTDIR"
+    EnVar::AddValue "PATH" "$INSTDIR"
     EnVar::AddValue "PATH" "$INSTDIR"
 
     WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Codescript" "DisplayName" "Codescript"
