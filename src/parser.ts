@@ -31,12 +31,14 @@ export class Parser {
   }
 
   private expect(type: string, value?: string): Token {
-    const token = this.consume()
-    if (!token || token.type !== type || (value !== undefined && token.value !== value)) {
-      throw new Error(`Expected ${type}${value ? ` '${value}'` : ""} but got ${token?.type ?? "nothing"}${token?.value ? ` '${token.value}'` : ""}`)
-    }
-    return token
+  const token = this.consume()
+  if (!token || token.type !== type || (value !== undefined && token.value !== value)) {
+    throw new Error(
+      `Expected ${type}${value ? ` '${value}'` : ""} but got ${token?.type ?? "nothing"}${token?.value ? ` '${token.value}'` : ""} at ${token?.line ?? "?"}:${token?.col ?? "?"}`
+    )
   }
+  return token
+}
 
   parseProgram(): ASTNode[] {
     const nodes: ASTNode[] = []

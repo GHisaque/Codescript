@@ -12,25 +12,66 @@
   ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
 ```
 
-# Inspired by JavaScript, TypeScript, and Python
-# Writen in TypeScript
+# Codescript
+A programming language inspired by JavaScript, TypeScript, and Python. Written in TypeScript. Extension: `.code`
 
-## Project setup
+## Installation
+Download and run `CodescriptInstaller.exe` from the [releases page](../../releases).
 
-- `npm install --save-dev typescript`
-- `npm run build`
-- `npm start`
+> Requires [Node.js](https://nodejs.org)
 
-## What’s here
+## Usage
+```bash
+codes              # opens the REPL
+codes file.code    # runs a .code file
+codes --help       # shows help
+codes --version    # shows version
+```
 
-- `src/index.ts` - lexer + parser prototype
-- `package.json` - build/start scripts
-- `tsconfig.json` - TypeScript compiler configuration
-- `.gitignore` - ignore `dist` and `node_modules`
-- `test.code` - langauge's programming language
+## Syntax example
+```codescript
+var name = "Isaque"
 
-## Next steps
+func greet(n:string)
+{
+    print("Hello, " + n)
+}
 
-1. Expand the parser to understand more statements.
-2. Add an AST interpreter or code generator.
-3. Add tests for lexer/parser behavior.
+class Person
+{
+    build(n:string, a:number)
+    {
+        me.name = n
+        me.age = a
+    }
+    introduce()
+    {
+        print("Hi, I am " + me.name)
+    }
+}
+
+greet(name)
+
+var p = Person("Isaque", 14)
+p.introduce()
+```
+
+## Features
+- Variables, functions, classes
+- `if`/`else`, `while`, `until`, `for`, `forever` loops
+- `me` instead of `this`/`self`
+- `build()` instead of `constructor()`
+- `~` single line comments, `~[]` multi-line comments
+- `$import` for modules
+- REPL and file runner
+- Supports compact and expanded brace styles
+
+## Building from source
+```bash
+npm install
+npm run build
+codes
+```
+
+## License
+MIT
