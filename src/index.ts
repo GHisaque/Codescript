@@ -12,7 +12,7 @@ import { tokenize } from "./lexer"
 import { Parser } from "./parser"
 import { createInterpreter } from "./interpreter"
 
-const colors = { neutral: "\x1b[36m", error: "\x1b[31m", faded: "\x1b[37m" }
+const colors = { neutral: "\x1b[36m", error: "\x1b[31m", faded: "\x1b[37m", white: "\x1b[97m" }
 
 function resetColor(): void {
   console.log("\x1b[0m"); console.log("")
@@ -51,7 +51,7 @@ async function repl(): Promise<void> {
     const line = await input("codescript >> ")
     const command = line.trim()
     if (command.length === 0) continue
-    if (command.toLowerCase() === "quit" || command.toLowerCase() === "exit") break
+    if (command.toLowerCase() === "quit" || command.toLowerCase() === "exit") { console.log(colors.white); break } 
     try {
       const result = runSource(line, interpreter)
       if (result !== undefined && result !== null) console.log(result)
